@@ -10,7 +10,7 @@ const Footer = () =>
             <div className="w-8 h-8 rounded-md bg-gradient-accent flex items-center justify-center">
               <span className="font-display font-bold text-accent-foreground text-sm">BC</span>
             </div>
-            <span className="font-display font-bold text-lg">Beyond Components</span>
+            <span className="font-display font-bold text-lg">Beyond C</span>
           </div>
           <p className="text-primary-foreground/70 text-sm leading-relaxed">
             Your trusted nationwide distributor of high-quality electronic and electro-mechanical components.
@@ -65,7 +65,7 @@ const Footer = () =>
       </div>
 
       <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/50">
-        <p>© Beyond Components. All rights reserved.</p>
+        <p>© Beyond C. All rights reserved.</p>
         <div className="flex gap-6">
           <Link to="/privacy" className="hover:text-primary-foreground transition-colors">Privacy Policy</Link>
           <Link to="/terms" className="hover:text-primary-foreground transition-colors">Terms of Service</Link>
