@@ -20,13 +20,16 @@ const Footer = () =>
         <div>
           <h4 className="font-display font-semibold mb-4">Quick Links</h4>
           <ul className="space-y-2 text-sm text-primary-foreground/70">
-            {["Products", "About", "Contact", "Request a Quote"].map((item) =>
-          <li key={item}>
-                <Link to={`/${item.toLowerCase().replace(/ /g, "-")}`} className="hover:text-electric transition-colors">
-                  {item}
-                </Link>
-              </li>
-          )}
+            {["Products", "About", "Contact", "Request a Quote"].map((item) => {
+              const route = item === "Request a Quote" ? "/contact" : `/${item.toLowerCase().replace(/ /g, "-")}`;
+              return (
+                <li key={item}>
+                  <Link to={route} className="hover:text-electric transition-colors">
+                    {item}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
 

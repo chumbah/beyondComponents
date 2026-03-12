@@ -34,7 +34,7 @@ const Navbar = () => {
             <span className="font-display font-bold text-accent-foreground text-sm">BC</span>
           </div>
           <span className="font-display font-bold text-lg text-foreground">
-            Beyond<span className="text-gradient"> Components</span>
+            Beyond<span className="text-gradient"> C</span>
           </span>
         </Link>
 

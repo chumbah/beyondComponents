@@ -47,10 +47,10 @@ const Index = () => {
               Your trusted partner for high-quality components. From prototyping to production, we deliver the parts you need with the expertise you can count on.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg" className="bg-gradient-accent text-accent-foreground font-semibold px-8 hover:opacity-90 transition-opacity">
+              <Button asChild size="lg" className="bg-gradient-accent text-accent-foreground font-semibold px-8 hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--accent)", color: "var(--accent-foreground)" }}>
                 <Link to="/products">Browse Components <ArrowRight className="ml-2 w-4 h-4" /></Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Button asChild size="lg" className="bg-white/10 hover:bg-white/20 text-white font-semibold border-white/20 hover:border-white/40 transition-all backdrop-blur-sm" variant="outline">
                 <Link to="/contact">Request a Quote</Link>
               </Button>
             </div>
@@ -133,8 +133,12 @@ const Index = () => {
                 to={`/products/${product.id}`}
                 className="group rounded-xl bg-card border border-border hover:border-accent/30 shadow-card hover:shadow-elevated transition-all duration-300 overflow-hidden"
               >
-                <div className="aspect-square bg-muted flex items-center justify-center p-8">
-                  <Cpu className="w-16 h-16 text-muted-foreground/30 group-hover:text-accent/40 transition-colors" />
+                <div className="aspect-square bg-muted flex items-center justify-center p-8 relative overflow-hidden">
+                  {product.image ? (
+                    <img src={product.image} alt={product.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  ) : (
+                    <Cpu className="w-16 h-16 text-muted-foreground/30 group-hover:text-accent/40 transition-colors" />
+                  )}
                 </div>
                 <div className="p-5">
                   <p className="text-xs font-mono text-muted-foreground mb-1">{product.partNumber}</p>
@@ -201,10 +205,10 @@ const Index = () => {
             Get competitive pricing, fast delivery, and expert technical support. Contact us today for a custom quote.
           </p>
           <div className="flex justify-center gap-4 flex-wrap">
-            <Button asChild size="lg" className="bg-gradient-accent text-accent-foreground font-semibold px-8">
+            <Button asChild size="lg" className="bg-gradient-accent text-accent-foreground font-semibold px-8 hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--accent)", color: "var(--accent-foreground)" }}>
               <Link to="/products">Browse Components</Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild size="lg" className="hover:opacity-90 transition-opacity" style={{ backgroundColor: "var(--accent)", color: "var(--accent-foreground)" }}>
               <Link to="/contact">Request a Quote</Link>
             </Button>
           </div>

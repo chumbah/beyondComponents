@@ -34,13 +34,17 @@ const ProductDetail = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Image */}
-          <div className="aspect-square bg-muted rounded-2xl flex items-center justify-center border border-border">
-            <div className="text-center">
-              <div className="w-32 h-32 rounded-2xl bg-accent/10 mx-auto flex items-center justify-center mb-4">
-                <ShoppingCart className="w-16 h-16 text-accent/30" />
+          <div className="aspect-square bg-muted rounded-2xl flex items-center justify-center border border-border overflow-hidden">
+            {product.image ? (
+              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+            ) : (
+              <div className="text-center">
+                <div className="w-32 h-32 rounded-2xl bg-accent/10 mx-auto flex items-center justify-center mb-4">
+                  <ShoppingCart className="w-16 h-16 text-accent/30" />
+                </div>
+                <p className="text-sm text-muted-foreground">Product Image</p>
               </div>
-              <p className="text-sm text-muted-foreground">Product Image</p>
-            </div>
+            )}
           </div>
 
           {/* Details */}
@@ -69,8 +73,10 @@ const ProductDetail = () => {
               <Button onClick={handleAddToCart} size="lg" className="bg-gradient-accent text-accent-foreground font-semibold flex-1">
                 <ShoppingCart className="w-4 h-4 mr-2" /> Add to Cart
               </Button>
-              <Button variant="outline" size="lg" className="flex-1">
-                <FileText className="w-4 h-4 mr-2" /> Request Quote
+              <Button asChild size="lg" className="flex-1 hover:bg-opacity-90 transition-opacity" style={{ backgroundColor: "var(--accent)", color: "var(--accent-foreground)" }}>
+                <Link to="/contact">
+                  <FileText className="w-4 h-4 mr-2" /> Request Quote
+                </Link>
               </Button>
             </div>
 

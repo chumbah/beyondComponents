@@ -117,8 +117,12 @@ const Products = () => {
                         to={`/products/${product.id}`}
                         className="group block rounded-xl bg-card border border-border hover:border-accent/30 shadow-card hover:shadow-elevated transition-all duration-300 overflow-hidden"
                       >
-                        <div className="aspect-[4/3] bg-muted flex items-center justify-center">
-                          <Cpu className="w-14 h-14 text-muted-foreground/20 group-hover:text-accent/30 transition-colors" />
+                        <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden relative">
+                          {product.image ? (
+                            <img src={product.image} alt={product.name} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                          ) : (
+                            <Cpu className="w-14 h-14 text-muted-foreground/20 group-hover:text-accent/30 transition-colors" />
+                          )}
                         </div>
                         <div className="p-5">
                           <p className="text-xs font-mono text-muted-foreground mb-1">{product.partNumber}</p>
@@ -143,8 +147,12 @@ const Products = () => {
                         to={`/products/${product.id}`}
                         className="group flex items-center gap-6 p-4 rounded-xl bg-card border border-border hover:border-accent/30 shadow-card hover:shadow-elevated transition-all"
                       >
-                        <div className="w-20 h-20 bg-muted rounded-lg flex items-center justify-center shrink-0">
-                          <Cpu className="w-8 h-8 text-muted-foreground/20" />
+                        <div className="w-20 h-20 bg-muted rounded-lg flex items-center justify-center shrink-0 overflow-hidden relative">
+                          {product.image ? (
+                            <img src={product.image} alt={product.name} className="absolute inset-0 w-full h-full object-cover" />
+                          ) : (
+                            <Cpu className="w-8 h-8 text-muted-foreground/20" />
+                          )}
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-mono text-muted-foreground">{product.partNumber}</p>
